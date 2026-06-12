@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Reservas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <aside class="sidebar">
+    <h2>Hotel</h2>
+    <button class="ativo" onclick="location.href='index.html'">Quartos</button>
+    <button onclick="alert('Selecione um quarto primeiro')">Reservas</button>
+  </aside>
+
+  <main class="content">
+    <div class="topbar">
+      <div>
+        <h1>Quartos Cadastrados</h1>
+        <p>Gerencie os quartos do hotel</p>
+      </div>
+      <button onclick="document.getElementById('modalQuarto').classList.remove('oculto')">+ Novo Quarto</button>
+    </div>
+
+    <div id="listaQuartos" class="grid"></div>
+  </main>
+</div>
+
+<div id="modalQuarto" class="modal oculto">
+  <div class="box">
+    <h2>Cadastro de Quarto</h2>
+    <form id="formQuarto">
+      <label>Número do Quarto</label>
+      <input type="text" id="numero" required>
+      <label>Tipo do Quarto</label>
+      <select id="tipo" required>
+        <option value="Standard">Standard</option>
+        <option value="Luxo">Luxo</option>
+        <option value="Suite">Suite</option>
+        <option value="Suite">Casal</option>
+        <option value="Suite">Solteiro</option>
+      </select>
+      <br><br>
+      <button type="submit">Cadastrar</button>
+      <button type="button" onclick="document.getElementById('modalQuarto').classList.add('oculto')">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<div id="modalConfirmQuarto" class="modal-confirm">
+  <div class="modal-box">
+    <h3>Excluir Quarto</h3>
+    <p id="textoConfirmQuarto">Deseja realmente excluir este quarto?</p>
+    <button onclick="fecharModalQuarto()">Cancelar</button>
+    <button class="btn-danger" onclick="confirmarExcluirQuarto()">Excluir</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
